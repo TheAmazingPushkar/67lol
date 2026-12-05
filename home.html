@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a1420">
+  <title>Every Drop Matters – Smart Water Distribution Network</title>
+  <meta name="description" content="Interactive graph simulation of a city water network: flow, pipeline disruption, affected areas and alternative routes.">
+  <link rel="stylesheet" href="./home.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">6</div>
+        <div>
+          <h1>Every Drop Matters</h1>
+          <p>Smart Water Distribution Network · SDG 6</p>
+        </div>
+      </div>
+
+      <nav class="toolbar" aria-label="Editing tools">
+        <button class="btn" data-mode="select" aria-pressed="true">Select / Drag</button>
+        <button class="btn" data-mode="addNode" aria-pressed="false">Add Location</button>
+        <label class="sr-only" for="type-select">Location type</label>
+        <select id="type-select" hidden>
+          <option value="NEIGHBOURHOOD">Neighbourhood</option>
+          <option value="TANK">Overhead Tank</option>
+          <option value="TREATMENT">Treatment Plant</option>
+          <option value="RESERVOIR">Reservoir</option>
+        </select>
+        <button class="btn" data-mode="addPipe" aria-pressed="false">Draw Pipeline</button>
+        <button class="btn danger" data-mode="delete" aria-pressed="false">Delete</button>
+        <button class="btn" id="restore-all">Restore All</button>
+      </nav>
+    </header>
+
+    <div class="main">
+      <section class="stage" aria-label="Water network graph">
+        <canvas id="network" role="img" aria-label="Directed graph of the water network. Use the sidebar for a text summary."></canvas>
+        <div class="legend" aria-hidden="true">
+          <span><i class="sw" style="background:#1d4ed8"></i>Reservoir</span>
+          <span><i class="sw" style="background:#0d9488"></i>Treatment</span>
+          <span><i class="sw" style="background:#06b6d4;border-radius:50%"></i>Tank</span>
+          <span><i class="sw" style="background:var(--ok)"></i>Supplied</span>
+          <span><i class="sw" style="background:var(--warn)"></i>Reduced flow</span>
+          <span><i class="sw" style="background:var(--bad)"></i>Disconnected</span>
+          <span><i class="sw line" style="background:var(--water)"></i>Flow / route</span>
+        </div>
+        <p class="hint" id="hint"></p>
+      </section>
+
+      <aside class="sidebar" aria-label="Network telemetry and controls">
+        <p id="live" class="sr-only" aria-live="polite"></p>
+
+        <section class="panel">
+          <h2>Network Status</h2>
+          <div class="kpis">
+            <div class="kpi ok"><div class="label">Connected locations</div><div class="value mono" id="kpi-connected">–</div></div>
+            <div class="kpi bad"><div class="label">Affected neighbourhoods</div><div class="value mono" id="kpi-affected">–</div></div>
+            <div class="kpi warn"><div class="label" id="kpi-unavailable-sub">Unavailable pipes</div><div class="value mono" id="kpi-unavailable">–</div></div>
+            <div class="kpi water"><div class="label">Active reroutes</div><div class="value mono" id="kpi-reroutes">–</div></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Affected Areas</h2>
+          <div class="chips" id="affected-list"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Disruption Inspector</h2>
+          <div class="inspector" id="inspector"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Scenarios</h2>
+          <div class="presets">
+            <button class="btn block" data-preset="normal">Normal Flow</button>
+            <button class="btn block" data-preset="trunk">Main Trunk Leak</button>
+            <button class="btn block" data-preset="maint">Multi-Pipe Maintenance</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Resilience</h2>
+          <label class="toggle"><input type="checkbox" id="critical-toggle" checked> Show critical pipelines</label>
+          <p class="empty" id="kpi-critical" style="margin-top:6px"></p>
+        </section>
+
+        <section class="panel">
+          <h2>Event Log</h2>
+          <ul class="log" id="log"></ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script src="./home.js"></script>
+</body>
+</html>
